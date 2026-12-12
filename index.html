@@ -704,6 +704,31 @@ body.many .st-colgrid,body.solo .st-colgrid{grid-template-columns:repeat(3,minma
 @media (prefers-reduced-motion:reduce){.lnd-sails{animation:none}}
 .ss-tile.ss-st>*{display:grid;place-items:center}
 .ss-medal svg{width:auto;height:100%;max-width:100%}
+
+/* bottom bar: four matching 3D buttons */
+.nav-in.navb4{grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;align-items:center}
+.nav .navb{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:58px;width:100%;min-width:0;border-radius:16px;
+  background:linear-gradient(180deg,var(--nb-top) 0%,var(--nb) 62%);border:1.5px solid rgba(255,255,255,.9);
+  box-shadow:0 5px 0 var(--nb-e),0 8px 14px rgba(58,52,80,.14),inset 0 -2px 0 rgba(0,0,0,.04);color:var(--nb-ink);font-size:12.5px;font-weight:800;letter-spacing:.01em;
+  transition:transform .08s,box-shadow .08s;-webkit-tap-highlight-color:transparent;opacity:1!important;margin:0;max-width:none;padding:0}
+.nav .navb span{line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.nav .navb .nb-ic{width:28px;height:28px;flex:none;filter:drop-shadow(0 1.5px 0 rgba(0,0,0,.12))}
+.nav .navb:active{transform:translateY(4px);box-shadow:0 1px 0 var(--nb-e),0 2px 5px rgba(58,52,80,.14)}
+.nav .navb[aria-current="page"]{outline:2.5px solid var(--nb-ink);outline-offset:2px}
+.nav .navb:focus-visible{outline:2.5px solid var(--ink);outline-offset:3px}
+.nav .navb,.nav .navb#tabList,.nav .navb#tabMap,.nav .navb#tabStamps{background:linear-gradient(180deg,var(--nb-top) 0%,var(--nb) 62%)!important;box-shadow:0 5px 0 var(--nb-e),0 8px 14px rgba(58,52,80,.14)!important;color:var(--nb-ink)!important}
+.nav .navb:active{box-shadow:0 1px 0 var(--nb-e),0 2px 5px rgba(58,52,80,.14)!important}
+@media (max-width:360px){
+  .st-cols{grid-template-columns:minmax(0,1fr)!important}
+  .st-colgrid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+  .st-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .sf-cap b{font-size:13px}
+}
+@media (max-width:330px){.nav .navb{font-size:11px;height:54px}.nav .navb .nb-ic{width:24px;height:24px}.nav-in.navb4{gap:6px}}
+@media (max-width:300px){.st-colgrid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+.sf-mini{max-width:100%;height:auto}
+.st-col .col-head .who{min-width:0}
+.st-col .col-head h2{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -762,22 +787,11 @@ body.many .st-colgrid,body.solo .st-colgrid{grid-template-columns:repeat(3,minma
 <button type="button" class="srch-float" data-search aria-label="Search your trips" title="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button>
 <button type="button" class="to-top" id="toTop" aria-label="Back to top" title="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 <nav class="nav" aria-label="Main">
-  <div class="nav-in nav4">
-    <button class="tab" id="tabList" aria-current="page" type="button">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="4" width="8" height="16" rx="2"/><rect x="13" y="4" width="8" height="16" rx="2"/></svg>
-      Countries
-    </button>
-    <button class="plus" id="addBtn" type="button" aria-label="Add a country">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
-    </button>
-    <button class="tab" id="tabMap" type="button">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20Z"/><path d="M9 4v13.5M15 6.5V20"/></svg>
-      Map
-    </button>
-    <button class="tab" id="tabStamps" type="button">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="5.5" stroke-dasharray="2 1.6"/><path d="M9.5 12.2l1.7 1.7 3.4-3.6"/></svg>
-      Stamps
-    </button>
+  <div class="nav-in navb4">
+    <button class="navb" id="addBtn" type="button" aria-label="Add a country" style="--nb:#FFDAD4;--nb-top:#FFF0EC;--nb-e:#EFA197;--nb-ink:#A8392F"><svg class="nb-ic" viewBox="0 0 32 32" aria-hidden="true"><rect x="6" y="3" width="17" height="24" rx="2.5" fill="#2E4A8B"/><rect x="6" y="3" width="3" height="24" rx="1.2" fill="#24396b"/><circle cx="15.5" cy="12" r="4.6" fill="none" stroke="#F2C14E" stroke-width="1.5"/><path d="M10.9 12h9.2M15.5 7.4q-2.6 4.6 0 9.2q2.6-4.6 0-9.2" fill="none" stroke="#F2C14E" stroke-width="1"/><rect x="11" y="20" width="9" height="1.6" rx=".8" fill="#F2C14E"/><circle cx="24" cy="24" r="6.5" fill="#E8574B" stroke="#fff" stroke-width="1.6"/><path d="M24 20.6v6.8M20.6 24h6.8" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg><span>Add</span></button>
+    <button class="navb tab" id="tabList" aria-current="page" type="button" style="--nb:#FFEDAE;--nb-top:#FFF8DC;--nb-e:#E6C45E;--nb-ink:#7C5E08"><svg class="nb-ic" viewBox="0 0 32 32" aria-hidden="true"><circle cx="15" cy="17" r="11" fill="#5AB4F0"/><path d="M8 11.5q3-2 5 .5t-1 5q-3 1-4 4q-2-3-1-6zM17 8q4 0 6 3t-1 4q-3-1-4 1t2 5q-2 3-5 2q1-3-1-5t2-5q-2-1 1-5z" fill="#6CC48A"/><circle cx="15" cy="17" r="11" fill="none" stroke="#2E78B8" stroke-width="1.2"/><path d="M24 2.5a5.2 5.2 0 0 1 5.2 5.2c0 4-5.2 9.3-5.2 9.3s-5.2-5.3-5.2-9.3A5.2 5.2 0 0 1 24 2.5z" fill="#E8574B" stroke="#fff" stroke-width="1.2"/><circle cx="24" cy="7.6" r="2" fill="#fff"/></svg><span>Countries</span></button>
+    <button class="navb tab" id="tabStamps" type="button" style="--nb:#D2F0DD;--nb-top:#EDFAF2;--nb-e:#8ED1A8;--nb-ink:#1F6B43"><svg class="nb-ic" viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="28" rx="11" ry="2.4" fill="none" stroke="#2F9A6E" stroke-width="1.4" stroke-dasharray="2.2 1.6"/><circle cx="16" cy="5.5" r="4" fill="#C98A4B"/><circle cx="14.8" cy="4.4" r="1.2" fill="#E8B37C"/><rect x="14" y="8.5" width="4" height="7" rx="1" fill="#A8703A"/><path d="M8 15.5h16l1.6 5H6.4z" fill="#2F9A6E"/><rect x="6" y="20.5" width="20" height="4" rx="1.2" fill="#24764A"/><path d="M10 18h12" stroke="#7FD3A8" stroke-width="1.2" stroke-linecap="round"/></svg><span>Stamps</span></button>
+    <button class="navb tab" id="tabMap" type="button" style="--nb:#D6E6FC;--nb-top:#EFF5FE;--nb-e:#94B8EC;--nb-ink:#2C5BA0"><svg class="nb-ic" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 7l8-3l10 3l8-3v21l-8 3l-10-3l-8 3z" fill="#FFF3D6" stroke="#C9A25A" stroke-width="1.2" stroke-linejoin="round"/><path d="M11 4v21l10 3V7z" fill="#F3E2B8"/><path d="M6 21q4-6 8-3t7-6t6-4" fill="none" stroke="#E8574B" stroke-width="1.6" stroke-dasharray="2 1.8" stroke-linecap="round"/><circle cx="6" cy="21" r="1.8" fill="#E8574B"/><path d="M26.5 7.5l-4.2 1.4l-1.6-1.4l-.9.3l1 1.9l-1.9.6l-.9-.7l-.6.2l.8 1.6l3.6-1.2l1.3 2.4l1-.3l-.3-2.8l2.6-.9a.8.8 0 0 0-.5-1.4z" fill="#2E4A8B"/></svg><span>Map</span></button>
   </div>
 </nav>
 
@@ -792,7 +806,7 @@ const SOURCE="<!doctype html>\n"+document.documentElement.outerHTML;
 const BUILTIN_SYNC={apiKey:"AIzaSyAWWDBNTTDvQI3IktyaCJtxse7s54oxDus",authDomain:"household-tasks-cb3ca.firebaseapp.com",databaseURL:"https://household-tasks-cb3ca-default-rtdb.firebaseio.com",projectId:"household-tasks-cb3ca",storageBucket:"household-tasks-cb3ca.firebasestorage.app",messagingSenderId:"719926406482",appId:"1:719926406482:web:28ccdd630bea4531079e8b"};
 let EMBED_SYNC=BUILTIN_SYNC;try{const el=document.getElementById("syncConfig");if(el)EMBED_SYNC=JSON.parse(el.textContent)||BUILTIN_SYNC}catch(e){EMBED_SYNC=BUILTIN_SYNC}
 let SEED=[],SEED_TRAVELERS=null;try{const el=document.getElementById("seedData");if(el){const d=JSON.parse(el.textContent);if(Array.isArray(d))SEED=d;else if(d){SEED=Array.isArray(d.visits)?d.visits:[];SEED_TRAVELERS=d.travelers||null}}}catch(e){SEED=[]}
-const APP_VERSION="v8.6"; // raise this with every new copy of the app
+const APP_VERSION="v9.1"; // raise this with every new copy of the app
 let appUnlocked=false; // master edit lock, opened from the © 2026 Thor window
 /* ---------- Country data (every place is shown and counted as a country) ---------- */
 const RAW = {
@@ -1499,6 +1513,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-search]");
 const STAMP_GROUPS=[
  ["Crossing the lines",[
   {id:"equator",t:"Crossed the Equator",sub:"Shellback",ic:"🐢",ink:"#16877F",shape:"circle"},
+  {id:"antipode",t:"Antipodean Day",sub:"A day lived twice",ic:"📅",ink:"#7A4FB5",shape:"circle"},
   {id:"dateline",t:"International Date Line",short:"Int'l Date Line",sub:"Golden Dragon",ic:"🐉",ink:"#B47B0A",shape:"circle"},
   {id:"arctic",t:"Arctic Circle",sub:"Blue Nose",ic:"🐻‍❄️",ink:"#2D63C8",shape:"circle"},
   {id:"antarctic",t:"Antarctic Circle",sub:"Red Nose",ic:"🐧",ink:"#C0392B",shape:"circle"},
@@ -1510,9 +1525,9 @@ const STAMP_GROUPS=[
   {id:"tasman",t:"Tasman Sea",sub:"Sea crossing",ic:"🦘",ink:"#C0582B",shape:"oval"},
   {id:"drake",t:"Drake Passage",sub:"Sea crossing",ic:"🌪️",ink:"#34495E",shape:"oval"}]],
  ["Famous passages",[
+  {id:"reef",t:"Great Barrier Reef",short:"Barrier Reef",sub:"Australia",ic:"🐠",ink:"#D35447",shape:"rect"},
   {id:"panama",t:"Panama Canal",sub:"Transit",ic:"🚢",ink:"#2E7D32",shape:"rect"},
   {id:"suez",t:"Suez Canal",sub:"Transit",ic:"🐪",ink:"#B9770E",shape:"rect"},
-  {id:"ushuaia",t:"End of the World",sub:"Ushuaia",ic:"🗼",ink:"#B03A2E",shape:"circle",note:"Tierra del Fuego"},
   {id:"horn",t:"Cape Horn",sub:"Rounded",ic:"⚓",ink:"#8E1B1B",shape:"rect"},
   {id:"magellan",t:"Strait of Magellan",sub:"Sailed",ic:"🧭",ink:"#1B4F72",shape:"rect"},
   {id:"glacier",t:"Glacier Bay",sub:"Alaska",ic:"🧊",ink:"#2874A6",shape:"rect"},
@@ -1520,7 +1535,32 @@ const STAMP_GROUPS=[
   {id:"chfjords",t:"Chilean Fjords",sub:"Patagonia",ic:"🏔️",ink:"#2C5E8C",shape:"rect"},
   {id:"fjords",t:"Norwegian Fjords",sub:"Sailed",ic:"🏔️",ink:"#4A6FA5",shape:"rect"},
   {id:"bosphorus",t:"Bosphorus",sub:"Europe ⇄ Asia",ic:"🕌",ink:"#A93226",shape:"rect"}]],
+ ["Sea moments",[
+  {id:"kiel",t:"Kiel Canal",sub:"Germany",ic:"🌉",ink:"#3D5A80",shape:"rect"},
+  {id:"corinth",t:"Corinth Canal",sub:"Greece",ic:"⛰️",ink:"#9C6B30",shape:"rect"},
+  {id:"whales",t:"Saw Whales",sub:"At sea",ic:"🐋",ink:"#2B6CB0",shape:"oval"},
+  {id:"dolphins",t:"Swam with Dolphins",short:"Dolphins",sub:"Unforgettable",ic:"🐬",ink:"#1F8FA6",shape:"oval"},
+  {id:"turtles",t:"Swam with Sea Turtles",short:"Sea Turtles",sub:"Unforgettable",ic:"🐢",ink:"#2E8B57",shape:"oval"}]],
+ ["Ends of the earth",[
+  {id:"ushuaia",t:"End of the World",sub:"Ushuaia",ic:"🗼",ink:"#B03A2E",shape:"circle",note:"Tierra del Fuego"},
+  {id:"keywest",t:"Southernmost Point",short:"Key West",sub:"90 mi to Cuba",ic:"🏝️",ink:"#C0392B",shape:"circle"}]],
+ ["Highs and lows",[
+  {id:"badwater",t:"Badwater Basin",sub:"−282 ft",ic:"🏜️",ink:"#A04000",shape:"badge"},
+  {id:"deadsea",t:"Dead Sea",sub:"Lowest on Earth",ic:"🌊",ink:"#1F618D",shape:"badge"},
+  {id:"jungfrau",t:"Top of Europe",sub:"Jungfraujoch",ic:"🏔️",ink:"#5B4BB7",shape:"badge"}]],
+ ["Special moments",[
+  {id:"colbreakfast",t:"Breakfast at the Colosseum",short:"Colosseum Breakfast",sub:"Rome",ic:"☕",ink:"#B9770E",shape:"rect"},
+  {id:"operashow",t:"Sydney Opera House Performance",short:"Opera House Show",sub:"Sydney",ic:"🎭",ink:"#2C5E8C",shape:"rect"}]],
+ ["New 7 Wonders",[
+  {id:"w_wall",t:"Great Wall of China",short:"Great Wall",sub:"China",ic:"🏯",ink:"#B03A2E",shape:"oval"},
+  {id:"w_redeemer",t:"Christ the Redeemer",short:"Christ the Redeemer",sub:"Rio de Janeiro",ic:"✝️",ink:"#1E8449",shape:"oval"},
+  {id:"w_chichen",t:"Chichén Itzá",sub:"Mexico",ic:"🛕",ink:"#B9770E",shape:"oval"},
+  {id:"w_colosseum",t:"Colosseum",sub:"Rome",ic:"🏛️",ink:"#A04000",shape:"oval"},
+  {id:"w_taj",t:"Taj Mahal",sub:"India",ic:"🕌",ink:"#7D3C98",shape:"oval"},
+  {id:"w_petra",t:"Petra",sub:"Jordan",ic:"🏛️",ink:"#C0392B",shape:"oval"},
+  {id:"w_machu",t:"Machu Picchu",sub:"Peru",ic:"⛰️",ink:"#117A65",shape:"oval"}]],
  ["Milestones",[
+  {id:"wonders7",t:"All 7 Wonders",sub:"New 7 Wonders",ic:"🏆",ink:"#B7950B",shape:"badge"},
   {id:"c25",t:"25 Countries",sub:"Explorer",ic:"🎒",ink:"#AF601A",shape:"badge",auto:25},
   {id:"c50",t:"50 Countries",sub:"Globetrotter",ic:"🧳",ink:"#1A5276",shape:"badge",auto:50},
   {id:"c75",t:"75 Countries",sub:"Voyager",ic:"🧭",ink:"#117A65",shape:"badge",auto:75},
@@ -1545,12 +1585,14 @@ const STAMP_ICON=(()=>{
     golden:G+'<path d="M1.5 16h29" stroke-width="2.4"/><path d="M17 1.5V8l-3 3.5v6l3.5 3.5V30.5" stroke-width="2.4" stroke-linejoin="round"/><circle cx="15.2" cy="16" r="2.4" fill="currentColor"/>',
     arctic:G+M+'<path d="M5.5 10Q16 6.5 26.5 10" stroke-width="2.4" stroke-dasharray="2.6 1.8"/>'+STAR(16,1.8,2.2),
     antarctic:G+M+'<path d="M5.5 22Q16 25.5 26.5 22" stroke-width="2.4" stroke-dasharray="2.6 1.8"/>'+STAR(16,30.4,2.2),
+    antipode:'<rect x="3" y="7" width="15" height="17" rx="2"/><path d="M3 12h15M7 5v4M14 5v4" /><text x="10.5" y="21.5" font-size="8" font-weight="900" text-anchor="middle" fill="currentColor" stroke="none" font-family="Arial Black,Arial,sans-serif">1</text><rect x="13" y="11" width="15" height="17" rx="2" fill="#fff"/><path d="M13 16h15M17 9v4M24 9v4"/><text x="20.5" y="25.5" font-size="8" font-weight="900" text-anchor="middle" fill="currentColor" stroke="none" font-family="Arial Black,Arial,sans-serif">1</text><path d="M24 4.5q4 0 4 4l-1.6-1.2M28 8.5l1.4-1.6" stroke-width="1.3"/>',
     meridian:G+L+'<path d="M16 1.5v29" stroke-width="2.6"/><text x="22.5" y="15" font-size="6.5" font-weight="800" fill="currentColor" stroke="none" font-family="Arial,sans-serif">0°</text>',
     atlantic:'<path d="M7 21h18l-3 3.5H10z"/><path d="M15 21V5M15 6l-7 12h7M16 7l7 11h-7"/>'+W,
     pacific:SHIP+'<path d="M20 9a4 4 0 1 1 0 .01M20 2.5v2M26.5 9h-2M24.6 4.4l-1.4 1.4" stroke-width="1.2"/>'+W,
     indian:'<path d="M6 21h20l-3 3.5H9z"/><path d="M16 21V6l-9 12h9" /><path d="M24 4a4 4 0 1 0 3 6.5a3.2 3.2 0 1 1-3-6.5z" fill="currentColor" stroke="none"/>'+W,
     tasman:SHIP+STAR(6,5,2)+STAR(11,9,1.6)+STAR(5,12,1.8)+STAR(9,3,1.3)+W,
     drake:'<path d="M2 22q4-6 8 0t8 0t8 0t6-1M2 28q4-4 8 0t8 0t8 0t6-1"/><path d="M9 10a4 4 0 0 1 7.5-2a3.5 3.5 0 0 1 6 2.8h-13.5z"/><path d="M16 12l-2 4h3l-2 4" stroke-width="1.4"/>',
+    reef:'<path d="M2 27q3.5-2 7 0t7 0t7 0t7 0" stroke-width="1.2"/><path d="M7 26V18M7 21l-3-3M7 19l3-4M10 15l2 1" /><path d="M22 26v-6M22 22l3-3M22 20l-2-3" /><path d="M14 9.5q4-4 9 0q-5 4-9 0z" fill="currentColor"/><path d="M14 9.5l-3-2.5v5z" fill="currentColor"/><circle cx="20.5" cy="9" r=".8" fill="#fff" stroke="none"/><circle cx="27" cy="15" r="1"/><circle cx="25.5" cy="12" r=".7"/>',
     panama:'<path d="M2 25h8v-5h8v-5h8v-5h4" /><path d="M10 26v-7M18 21v-7M26 16v-7" stroke-width="2.4"/><path d="M19 13.5h6l-1 1.8h-4z" fill="currentColor"/>',
     suez:'<path d="M2 14q4-6 8-1q3-3 5 1M30 14q-4-6-8-1q-3-3-5 1"/><path d="M3 19h26M3 27h26"/><path d="M11 22h9l-1.5 2.5h-6z" fill="currentColor"/><path d="M14 22v-2h3v2"/>',
     ushuaia:'<path d="M5 27q5-6 11-6t11 6"/><path d="M12.5 21l1.5-14h4l1.5 14z"/><path d="M13.2 17.2h5.6M13.7 13h4.6" stroke-width="2.6" stroke-linecap="butt"/><path d="M13.5 7h5V4.5h-5zM16 4.5V2.5" /><path d="M10 6.5l-3-1M22 6.5l3-1M10.5 9.5l-3 .6M21.5 9.5l3 .6" stroke-width="1.1"/>'+W,
@@ -1561,6 +1603,25 @@ const STAMP_ICON=(()=>{
     glacier:'<path d="M2 23l7-12l4 5l5-9l12 16"/><path d="M7 14.5l2 2l2-2.5M16 10l2 2.5l2-2" stroke-width="1.2"/><path d="M2 27h28" /><path d="M8 27v-2h3v2M19 27v-3h4v3" fill="currentColor"/>',
     fjords:'<path d="M2 5h5l4 21M30 5h-5l-4 21"/><path d="M4 9l3 1M5 14l3 1M28 9l-3 1M27 14l-3 1" stroke-width="1.1"/><path d="M11 26q2.5-1.5 5 0t5 0" /><path d="M14 22h5l-.8 1.4h-3.4z" fill="currentColor"/>',
     bosphorus:'<path d="M2 20h28"/><path d="M9 8v16M23 8v16" stroke-width="2.4"/><path d="M2 14Q6 12 9 8Q16 20 23 8Q26 12 30 14" stroke-width="1.3"/><path d="M12.5 13.5v6.5M16 15.5v4.5M19.5 13.5v6.5" stroke-width=".9"/>'+'<path d="M2 26q3.5-2 7 0t7 0t7 0t7 0" stroke-width="1.2"/>',
+    kiel:'<path d="M2 24h28"/><path d="M4 12q12-9 24 0" stroke-width="1.6"/><path d="M4 12v12M28 12v12M9 8.3v15.7M16 6.5v17.5M23 8.3v15.7" stroke-width="1"/><path d="M11 21h10l-1.5 2.2h-7z" fill="currentColor"/><path d="M13.5 21v-2h4v2"/><path d="M2 28q3.5-1.5 7 0t7 0t7 0t7 0" stroke-width="1.1"/>',
+    corinth:'<path d="M2 6h7l3 20M30 6h-7l-3 20"/><path d="M4 10l4 .6M4 15l5 .6M28 10l-4 .6M28 15l-5 .6" stroke-width="1"/><path d="M12.5 25h7l-1 1.8h-5z" fill="currentColor"/><path d="M14.5 25v-2.5h3V25"/><path d="M11 28q2.5-1.2 5 0t5 0" stroke-width="1.1"/>',
+    whales:'<path d="M2 24q3.5-2 7 0t7 0t7 0t7 0"/><path d="M16 21q-1-6-5-9q3 0 5 3q2-3 5-3q-4 3-5 9z" fill="currentColor"/><path d="M13 7q0-3 1.5-4M16 6.5V2.5M19 7q0-3-1.5-4" stroke-width="1.2"/><path d="M2 28q3.5-1.5 7 0t7 0t7 0t7 0" stroke-width="1.1"/>',
+    dolphins:'<path d="M2 25q3.5-2 7 0t7 0t7 0t7 0"/><path d="M6 21q3-12 15-12q3 0 5 1.5l-2.5 1q-2 0-3 1.5q2 3 0 5q-1-3-4-3q-5 0-8 6z" fill="currentColor"/><path d="M17 9.5l1.5-3l1 3" fill="currentColor"/><circle cx="21.5" cy="11.5" r=".7" fill="#fff" stroke="none"/><path d="M2 29q3.5-1.5 7 0t7 0t7 0t7 0" stroke-width="1.1"/>',
+    turtles:'<ellipse cx="16" cy="16" rx="7.5" ry="9"/><path d="M16 7v18M9 13h14M9 19h14M12 9.5l-1 6.5l1 6.5M20 9.5l1 6.5l-1 6.5" stroke-width="1"/><circle cx="16" cy="4.5" r="2.5" fill="currentColor"/><path d="M9.5 10l-5-3l1.5 5zM22.5 10l5-3l-1.5 5zM10 23l-4 4l4-1zM22 23l4 4l-4-1z" fill="currentColor"/>',
+    keywest:'<path d="M11.5 27V9a4.5 4.5 0 0 1 9 0v18z"/><path d="M11.5 12h9" stroke-width="2.4"/><path d="M11.5 16.5h9M11.5 21h9" stroke-width="1"/><path d="M11.5 23.5h9" stroke-width="2.4"/><path d="M8 27h16" stroke-width="2"/><path d="M26 26V14M26 14q-4-1-5 2M26 14q4-1 5 2M26 14q-1-4-4-4.5M26 14q1-4 4-4.5" stroke-width="1.2"/><path d="M3 27q2-1.5 4 0" stroke-width="1.1"/>',
+    badwater:'<path d="M2 12h28" stroke-width="1" stroke-dasharray="2 1.6"/><text x="3" y="10" font-size="5" font-weight="800" fill="currentColor" stroke="none" font-family="Arial,sans-serif">SEA LEVEL</text><path d="M16 13.5v9M12.5 19l3.5 3.5l3.5-3.5" stroke-width="1.8"/><path d="M2 26h28M5 29l3-3l3 3l3-3l3 3l3-3l3 3l3-3l3 3" stroke-width="1"/>',
+    deadsea:'<path d="M2 18q3.5-2 7 0t7 0t7 0t7 0"/><circle cx="7.5" cy="13" r="2.4" fill="currentColor"/><path d="M10 14.5h12q2 0 3 2" stroke-width="2.6"/><path d="M14 14.5l-2-4M19 14.5l3-3.5" stroke-width="1.4"/><path d="M2 23q3.5-1.5 7 0t7 0t7 0t7 0M2 27.5q3.5-1.5 7 0t7 0t7 0t7 0" stroke-width="1.1"/>',
+    jungfrau:'<path d="M2 26l7-12l4 5l6-12l11 19z"/><path d="M15.5 11l3.5-4l3 4.5l-2.5-1l-2 2z" fill="currentColor"/><path d="M19 7V2.5l4 1.3l-4 1.3" stroke-width="1.2"/><path d="M6.5 18.5l2.5-4.5l2 2.5" stroke-width="1.1"/><path d="M2 29h28" stroke-width="1.1"/>',
+    w_wall:'<path d="M2 24l7-6l6 3l7-8l8 4"/><path d="M2 28l7-6l6 3l7-8l8 4"/><path d="M8 18.5v-5h4v6M20 13.5v-5h4v6.5" /><path d="M8 13.5h1v-1.2h1v1.2h1v-1.2h1v1.2M20 8.5h1V7.3h1v1.2h1V7.3h1v1.2" stroke-width=".9"/>',
+    w_redeemer:'<path d="M2 28q8-12 14-12t14 12"/><circle cx="16" cy="4.5" r="2"/><path d="M5 9h22" stroke-width="2.4"/><path d="M14 8v8.5h4V8z" fill="currentColor"/>',
+    w_chichen:'<path d="M3 27h26M5 27v-4h22v4M7 23v-4h18v4M9 19v-4h14v4M11 15v-4h10v4"/><path d="M13 11V7h6v4" fill="currentColor"/><path d="M14.5 27V11.5M17.5 27V11.5" stroke-width="1"/>',
+    w_colosseum:'<path d="M3 27V12q13-6 26 0v15z"/><path d="M3 17.5q13-5 26 0M3 22.5q13-4 26 0" stroke-width="1"/>'+[6,10.5,15,19.5,24].map(x=>`<path d="M${x} 27v-2.5a1.4 1.4 0 0 1 2.8 0V27M${x} 20.8v-2a1.4 1.4 0 0 1 2.8 0v2.3" stroke-width=".9"/>`).join("")+'<path d="M3 12q4-5 10-5" stroke-width="1"/>',
+    w_taj:'<path d="M9 27V16h14v11z"/><path d="M10.5 16q0-8 5.5-10q5.5 2 5.5 10z" fill="currentColor"/><path d="M16 6V3.5" stroke-width="1.2"/><path d="M14 27v-5a2 2 0 0 1 4 0v5" stroke-width="1.1"/><path d="M4 27V12M28 27V12" stroke-width="2.2"/><circle cx="4" cy="11" r="1.3" fill="currentColor"/><circle cx="28" cy="11" r="1.3" fill="currentColor"/>',
+    w_petra:'<path d="M2 28V3h28v25"/><path d="M8 27V16h16v11M7 16h18M9 16l7-4l7 4M10 27V17M14 27V17M18 27V17M22 27V17" stroke-width="1.1"/><path d="M12 11h8V7h-8z" stroke-width="1.1"/><path d="M16 7V4.5" stroke-width="1.1"/>',
+    w_machu:'<path d="M2 27l9-14l4 5l5-12l10 21z"/><path d="M4 25h20M6 22h14M8.5 19h9" stroke-width="1" stroke-dasharray="1.6 1"/><path d="M17 6l3 5" stroke-width="1"/>',
+    colbreakfast:'<path d="M3 15V7q13-6 26 0v8" stroke-width="1"/><path d="M3 11q13-5 26 0" stroke-width=".7"/>'+[6,11,16,21,25].map(x=>`<path d="M${x} 15v-2a1.2 1.2 0 0 1 2.4 0v2" stroke-width=".7"/>`).join("")+'<path d="M4 18h24" stroke-width="1.4"/><path d="M7 20h10v3.5a5 5 0 0 1-10 0z" fill="currentColor"/><path d="M17 21h1.5a2 2 0 0 1 0 4H17" stroke-width="1.3"/><path d="M5 29h14" stroke-width="1.3"/><path d="M20 26q2-6 8-4q-1 5-8 4z" fill="currentColor"/><path d="M22 25l3.5-2" stroke="#fff" stroke-width=".7"/>',
+    operashow:'<path d="M2 26h28"/><path d="M4 26q2-9 9-13q-1 7 1 13z" fill="currentColor"/><path d="M11 26q2-11 10-15q-2 9 0 15z"/><path d="M18 26q3-8 9-10q-2 6 0 10z" fill="currentColor"/><path d="M23 4v6.5M23 4l4 1.2v6" stroke-width="1.3"/><circle cx="22" cy="10.8" r="1.5" fill="currentColor"/><circle cx="26" cy="11.2" r="1.5" fill="currentColor"/><path d="M2 29q3.5-1.5 7 0t7 0t7 0t7 0" stroke-width="1.1"/>',
+    wonders7:LAUREL("7"),
     c25:LAUREL("25"), c50:LAUREL("50"), c75:LAUREL("75"), c100:LAUREL("100"), c125:LAUREL("125"),
     world:'<path d="M9 26Q3 19 7 9M23 26Q29 19 25 9" stroke-width="1.4"/>'+[0,1,2,3].map(i=>`<ellipse cx="${(5.6+i*.3).toFixed(1)}" cy="${23-i*4}" rx="1.5" ry="2.6" transform="rotate(${-30+i*10} ${(5.6+i*.3).toFixed(1)} ${23-i*4})" fill="currentColor" stroke="none"/><ellipse cx="${(26.4-i*.3).toFixed(1)}" cy="${23-i*4}" rx="1.5" ry="2.6" transform="rotate(${30-i*10} ${(26.4-i*.3).toFixed(1)} ${23-i*4})" fill="currentColor" stroke="none"/>`).join("")+'<circle cx="16" cy="15" r="7.5"/><path d="M8.5 15h15M16 7.5q-4 7.5 0 15q4-7.5 0-15" stroke-width="1"/><path d="M12 4l1.6 1.4L16 3l2.4 2.4L20 4l-.6 3h-6.8z" fill="currentColor" stroke-width="1"/>',
     seven:G+M+L+'<path d="M1.5 16h29" stroke-width="1"/><text x="16" y="20.5" font-size="12" font-weight="900" text-anchor="middle" fill="currentColor" stroke="#fff" stroke-width="2.2" paint-order="stroke" font-family="Arial Black,Arial,sans-serif">7</text>',
@@ -1601,7 +1662,7 @@ function stampSVG(d,e,k){
       <text x="60" y="41" font-size="10.5" font-weight="900" letter-spacing=".6" text-anchor="middle" fill="${ink}" font-family="Arial Black,Arial,sans-serif"${fit(88,d.t.length,13)}>${up(d.t)}</text>
       ${IC(60,67,22)}
       <path d="M16 74h88" stroke="${ink}" stroke-width="1"/>
-      <text x="60" y="88" font-size="9" font-weight="800" text-anchor="middle" fill="${ink}" font-family="'Courier New',monospace"${fit(88,(d.sub+date).length,17)}>${up(d.sub)} · ${date}</text>`;
+      <text x="60" y="88" font-size="9" font-weight="800" text-anchor="middle" fill="${ink}" font-family="'Courier New',monospace"${fit(86,(d.sub+date).length,14)}>${up(d.sub)} · ${date}</text>`;
   }else{ // badge: scalloped seal
     let pts="";for(let i=0;i<32;i++){const a=i/32*Math.PI*2,r=i%2?50:56;pts+=`${(60+r*Math.cos(a)).toFixed(1)},${(60+r*Math.sin(a)).toFixed(1)} `}
     body=`<polygon points="${pts}" fill="none" stroke="${ink}" stroke-width="2.6" stroke-linejoin="round" ${dash}/><circle cx="60" cy="60" r="42" fill="none" stroke="${ink}" stroke-width="1.4"/>
@@ -1630,9 +1691,11 @@ function stampRec(d,forWho){ // what's earned: saved stamps, plus the ones the a
   if(d.id==="seven") auto=T.filter(t=>new Set(byWho(t.id).map(v=>(COUNTRIES[v.iso]||{}).cont)).size>=7).map(t=>t.id);
   if(d.id==="world"){const UNC="AL AD AT BY BE BA BG HR CY CZ DK EE FI FR DE GR HU IS IE IT LV LI LT LU MT MD MC ME NL MK NO PL PT RO RU SM RS SK SI ES SE CH UA GB VA AF AM AZ BH BD BT BN KH CN GE IN ID IR IQ IL JP JO KZ KW KG LA LB MY MV MN MM NP KP OM PK PS PH QA SA SG KR LK SY TJ TH TL TR TM AE UZ VN YE DZ AO BJ BW BF BI CV CM CF TD KM CG CD CI DJ EG GQ ER SZ ET GA GM GH GN GW KE LS LR LY MG MW ML MR MU MA MZ NA NE NG RW ST SN SC SL SO ZA SS SD TZ TG TN UG ZM ZW AG BS BB BZ CA CR CU DM DO SV GD GT HT HN JM MX NI PA KN LC VC TT US AR BO BR CL CO EC GY PY PE SR UY VE AU FJ KI MH FM NR NZ PW PG WS SB TO TV VU".split(" "); // the 195 nations
     auto=T.filter(t=>{const st=new Set(byWho(t.id).map(v=>v.iso));return UNC.every(c=>st.has(c))}).map(t=>t.id)}
+  if(d.id==="wonders7"){const W7=["w_wall","w_redeemer","w_chichen","w_colosseum","w_taj","w_petra","w_machu"];
+    auto=T.filter(t=>W7.every(w=>stampTimes(stamps[w]).some(x=>x.who.includes(t.id)))).map(t=>t.id)}
   if(d.id==="antland") auto=T.filter(t=>byWho(t.id).some(v=>v.iso==="AQ")).map(t=>t.id);
   if(forWho) auto=auto.filter(w=>w===forWho);
-  if(d.auto||d.id==="seven"||d.id==="world") return auto.length?{who:auto,auto:true,times:[]}:null;
+  if(d.auto||d.id==="seven"||d.id==="world"||d.id==="wonders7") return auto.length?{who:auto,auto:true,times:[]}:null;
   const who=[...new Set([...times.flatMap(x=>x.who),...auto])];
   if(!who.length) return null;
   const last=times[0]||{};
@@ -1706,11 +1769,11 @@ function renderStamps(){
 function openStamp(id){
   const d=STAMP_ALL().find(x=>x.id===id); if(!d)return;
   const T=activeTravelers(), shown=stampRec(d);
-  if(d.auto||d.id==="seven"||d.id==="world"){ // worked out by the app
+  if(d.auto||d.id==="seven"||d.id==="world"||d.id==="wonders7"){ // worked out by the app
     host.innerHTML=`<div class="scrim"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="stmT"><div class="grab"></div>
       <div class="sheet-head"><h2 id="stmT">${esc(d.t)}</h2><button class="x" type="button" id="stmX">Close</button></div>
       <div class="stm-big">${stampSVG(d,shown,999)}</div>
-      <p class="stm-auto">${d.id==="seven"?"This stamp fills in by itself when someone has been to all 7 continents.":d.id==="world"?"This stamp fills in by itself when someone has been to all 195 nations of the world: the 193 United Nations members plus Vatican City and Palestine.":`This stamp fills in by itself when someone reaches ${d.auto} places on their list.`}
+      <p class="stm-auto">${d.id==="seven"?"This stamp fills in by itself when someone has been to all 7 continents.":d.id==="wonders7"?"This stamp fills in by itself when someone has all seven New 7 Wonders stamps.":d.id==="world"?"This stamp fills in by itself when someone has been to all 195 nations of the world: the 193 United Nations members plus Vatican City and Palestine.":`This stamp fills in by itself when someone reaches ${d.auto} places on their list.`}
       ${shown?`<br>Earned by ${shown.who.map(nameOf).map(esc).join(" and ")}.`:""}</p></div></div>`;
     host.querySelector("#stmX").onclick=closeSheet; return;
   }
@@ -1733,15 +1796,15 @@ function openStamp(id){
   const sh=host.querySelector(".sheet");
   sh.querySelectorAll(".stm-who .chip").forEach(b=>b.onclick=()=>b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")==="true"?"false":"true"));
   host.querySelector("#stmX").onclick=closeSheet;
-  const store_=(list,msg)=>{const now=Date.now();const rec=list.length?{times:list,updatedAt:now}:{deleted:true,updatedAt:now};
-    stamps[id]=rec;saveStampsLocal();try{store&&store.saveStamp&&store.saveStamp(id,rec)}catch(e){}render();renderStamps();toast(msg);openStamp(id)};
-  host.querySelector("#stmSave").onclick=()=>{
+  const store_=(list,msg,close)=>{const now=Date.now();const rec=list.length?{times:list,updatedAt:now}:{deleted:true,updatedAt:now};
+    stamps[id]=rec;saveStampsLocal();try{store&&store.saveStamp&&store.saveStamp(id,rec)}catch(e){}render();renderStamps();toast(msg);if(close)closeSheet();else openStamp(id)};
+  host.querySelector("#stmSave").onclick=e=>{const btn=e.currentTarget;if(btn.disabled)return;
     const who=[...sh.querySelectorAll('.stm-who .chip[aria-pressed="true"]')].map(b=>b.dataset.w);
     if(!who.length){toast("Pick who earned it");return}
     const mm=sh.querySelector(".ym-m").value, yy=sh.querySelector(".ym-y").value;
     if(mm&&!yy){toast("Pick the year too");return}
     const x={who,month:yy?yy+(mm?"-"+mm:""):"",ship:sh.querySelector("#stmShip").value.trim(),note:sh.querySelector("#stmNote").value.trim(),createdAt:Date.now()};
-    store_([...times,x],times.length?"Added another time":"Stamped!");
+    btn.disabled=true;store_([...times,x],times.length?"Added another time":"Stamped!",true);
   };
   sh.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{if(b.dataset.arm!=="1"){b.dataset.arm="1";b.textContent="Remove?";b.classList.add("armed");return}
     store_(times.filter((_,i)=>i!==+b.dataset.del),"Removed")});
